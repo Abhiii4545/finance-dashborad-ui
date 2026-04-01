@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+/* ── Custom Theme ─────────────────────────────────── */
+@theme {
+  --color-navy-950: #040811;
+  --color-navy-900: #080d1a;
+  --color-navy-800: #0e1528;
+  --color-navy-700: #141c32;
+  --color-navy-600: #1a243d;
+  --color-navy-500: #253050;
+  --color-cyan-400: #00d4ff;
+  --color-cyan-500: #00bce6;
+  --color-green-400: #10b981;
+  --color-green-500: #059669;
+  --color-red-400: #ef4444;
+  --color-red-500: #dc2626;
+  --color-amber-400: #f59e0b;
+  --color-violet-400: #7c3aed;
+  --color-violet-500: #6d28d9;
+  --font-sans: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+}
+
+/* ── Base Styles ──────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  body {
+    background-color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(0, 212, 255, 0.2);
+    color: #e2e8f0;
+  }
+}
+
+/* ── Grid + Dot Background Texture ────────────────── */
+.grid-bg {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 24px 24px, 48px 48px, 48px 48px;
+  background-position: 0 0, -1px -1px, -1px -1px;
+}
+
+/* ── Card with subtle surface noise ───────────────── */
+.card {
+  background: linear-gradient(145deg, rgba(14, 21, 40, 0.95), rgba(14, 21, 40, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.03);
+}
+
+/* ── Active Card Glow ─────────────────────────────── */
+.card-active {
+  border-color: rgba(0, 212, 255, 0.15) !important;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.04), 0 0 0 1px rgba(0, 212, 255, 0.06);
+}
+
+/* ── Animated Count-Up Pulse ──────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out forwards;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out forwards;
+}
+
+/* ── Page Transitions ─────────────────────────────── */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: page-enter 0.3s ease-out;
+}
+
+/* ── Skeleton Shimmer ─────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* ── Toast Animations ─────────────────────────────── */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+.toast-enter {
+  animation: toast-in 0.25s ease-out forwards;
+}
+
+.toast-exit {
+  animation: toast-out 0.2s ease-in forwards;
+}
+
+/* ── Toast Progress Bar ───────────────────────────── */
+@keyframes toast-progress {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+.toast-progress-bar {
+  animation: toast-progress 3s linear forwards;
+}
+
+/* ── Modal Overlay ────────────────────────────────── */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-overlay {
+  animation: overlay-in 0.15s ease-out;
+}
+
+.modal-content {
+  animation: modal-in 0.2s ease-out;
+}
+
+/* ── Side Panel ───────────────────────────────────── */
+@keyframes panel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes panel-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.panel-enter {
+  animation: panel-slide-in 0.25s ease-out forwards;
+}
+
+.panel-exit {
+  animation: panel-slide-out 0.2s ease-in forwards;
+}
+
+/* ── Progress Bar Fill ────────────────────────────── */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.animate-progress {
+  animation: progress-fill 1s ease-out forwards;
+}
+
+/* ── Sidebar ──────────────────────────────────────── */
+.sidebar-link {
+  transition: all 0.1s ease;
+  border-left: 2px solid transparent;
+}
+
+.sidebar-link:hover {
+  background: rgba(0, 212, 255, 0.04);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-link.active {
+  background: rgba(0, 212, 255, 0.06);
+  border-left-color: #00d4ff;
+  color: #00d4ff;
+}
+
+/* ── Table Row Hover ──────────────────────────────── */
+.table-row {
+  transition: background-color 0.15s ease, border-left-color 0.15s ease;
+  border-left: 2px solid transparent;
+}
+
+.table-row:hover {
+  background: rgba(0, 212, 255, 0.03);
+  border-left-color: rgba(0, 212, 255, 0.4);
+}
+
+.table-row.selected {
+  background: rgba(0, 212, 255, 0.06);
+  border-left-color: #00d4ff;
+}
+
+/* ── Search Highlight ─────────────────────────────── */
+mark.search-highlight {
+  background: rgba(0, 212, 255, 0.2);
+  color: #00d4ff;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+
+/* ── Amount Bar ───────────────────────────────────── */
+.amount-bar {
+  position: relative;
+}
+
+.amount-bar::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  border-radius: 2px;
+  opacity: 0.15;
+  transition: width 0.6s ease-out;
+}
+
+/* ── Checkbox Custom ──────────────────────────────── */
+.custom-checkbox {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.custom-checkbox:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+}
+
+.custom-checkbox:checked {
+  background: #00d4ff;
+  border-color: #00d4ff;
+}
+
+.custom-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 4px;
+  height: 7px;
+  border: solid #080d1a;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+/* ── Recharts Custom ──────────────────────────────── */
+.recharts-default-tooltip {
+  background: rgba(8, 13, 26, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+.recharts-tooltip-label {
+  color: #e2e8f0 !important;
+  font-family: 'Sora', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+}
+
+.recharts-tooltip-item {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+}
+
+.recharts-legend-item-text {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 11px !important;
+}
+
+/* ── Focus Ring Utility ───────────────────────────── */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.15), 0 0 0 4px rgba(0, 212, 255, 0.06);
+}
